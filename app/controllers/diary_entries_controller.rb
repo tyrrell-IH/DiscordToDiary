@@ -38,7 +38,9 @@ class DiaryEntriesController < ApplicationController
   end
 
   def set_entry_and_user
-    @entry = DiaryEntry.find(params[:id])
+    @entry = DiaryEntry
+               .includes(diary_attachments: { file_attachment: :blob })
+               .find(params[:id])
     @user = @entry.diary.user
   end
 end
