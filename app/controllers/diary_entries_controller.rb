@@ -20,7 +20,9 @@ class DiaryEntriesController < ApplicationController
       end
     end
 
-    redirect_to diary_path(@entry.diary), status: :see_other
+    redirect_to diary_path(@entry.diary),
+                notice: "投稿を更新しました",
+                status: :see_other
 
   rescue ActiveRecord::RecordInvalid
     render :edit, status: :unprocessable_entity
