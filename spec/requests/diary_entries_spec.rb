@@ -50,45 +50,137 @@ RSpec.describe "DiaryEntries", type: :request do
   end
 
   describe "PATCH /diary_entries/:id" do
-    context "when the viewer is the owner" do
-      it "updates the content and redirects to the diary" do
-        log_in_as(diary_owner)
+    describe "authorization" do
+      context "when the viewer is logged in as another user" do
+        let(:viewer) { FactoryBot.create(:user) }
+        it "returns 404" do
+          log_in_as(viewer)
 
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: "散歩しました" }
+                }
+
+          expect(entry.reload.content).to eq("テスト")
+          expect(response).to have_http_status(:not_found)
+        end
+      end
+
+      context "when the viewer is not logged in" do
+        it "returns 404" do
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: "散歩しました" }
+                }
+
+          expect(entry.reload.content).to eq("テスト")
+          expect(response).to have_http_status(:not_found)
+        end
+      end
+    end
+
+    context "when the viewer is the owner" do
+      before do
+        log_in_as(diary_owner)
+      end
+
+      it "updates the content and redirects to the diary" do
         patch diary_entry_path(entry),
               params: {
-                diary_entry: { content: "内容を更新しました" }
+                diary_entry: { content: "散歩しました" }
               }
 
-        expect(entry.reload.content).to eq("内容を更新しました")
+        expect(entry.reload.content).to eq("散歩しました")
         expect(response).to have_http_status(:see_other)
         expect(response).to redirect_to(diary_path(entry.diary))
       end
-    end
 
-    context "when the viewer is logged in as another user" do
-      let(:viewer) { FactoryBot.create(:user) }
-      it "returns 404" do
-        log_in_as(viewer)
+      context "when attachments are selected for removal" do
+        let!(:attachment_to_remove) do
+          FactoryBot.create(:diary_attachment, diary_entry: entry, position: 0)
+        end
 
-        patch diary_entry_path(entry),
-              params: {
-                diary_entry: { content: "内容を更新しました" }
-              }
+        let!(:attachment_to_keep) do
+          FactoryBot.create(:diary_attachment, diary_entry: entry, position: 1)
+        end
 
-        expect(entry.reload.content).to eq("テスト")
-        expect(response).to have_http_status(:not_found)
+        it "removes only the selected attachment" do
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: entry.content },
+                  remove_attachment_ids: [ attachment_to_remove.id ]
+                }
+
+          expect(DiaryAttachment.exists?(attachment_to_remove.id)).to be false
+          expect(DiaryAttachment.exists?(attachment_to_keep.id)).to be true
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(diary_path(entry.diary))
+        end
       end
-    end
 
-    context "when the viewer is not logged in as another user" do
-      it "returns 404" do
-        patch diary_entry_path(entry),
-              params: {
-                diary_entry: { content: "内容を更新しました" }
-              }
+      context "when no attachments are selected for removal" do
+        let!(:attachment) do
+          FactoryBot.create(:diary_attachment, diary_entry: entry, position: 0)
+        end
 
-        expect(entry.reload.content).to eq("テスト")
-        expect(response).to have_http_status(:not_found)
+        it "updates the content without removing attachments" do
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: "散歩しました" }
+                }
+
+          expect(entry.reload.content).to eq("散歩しました")
+          expect(DiaryAttachment.exists?(attachment.id)).to be true
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(diary_path(entry.diary))
+        end
+      end
+
+      context "when an attachment belongs to another entry" do
+        let!(:another_entry) do
+          FactoryBot.create(:diary_entry, diary: entry.diary)
+        end
+
+        let!(:another_attachment) do
+          FactoryBot.create(:diary_attachment,
+                            diary_entry: another_entry,
+                            position: 0)
+        end
+
+        it "does not remove the attachment belonging to another entry" do
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: entry.content },
+                  remove_attachment_ids: [ another_attachment.id ]
+                }
+
+          expect(response).to have_http_status(:see_other)
+          expect(DiaryAttachment.exists?(another_attachment.id)).to be true
+        end
+      end
+
+      context "when the content and all attachments are removed" do
+        let!(:attachment) do
+          FactoryBot.create(:diary_attachment,
+                            diary_entry: entry,
+                            position: 0)
+        end
+
+        it "keeps the entry and diary even when they have no content or attachments" do
+          diary_id = entry.diary_id
+
+          patch diary_entry_path(entry),
+                params: {
+                  diary_entry: { content: "" },
+                  remove_attachment_ids: [ attachment.id ]
+                }
+
+          expect(response).to have_http_status(:see_other)
+          expect(DiaryEntry.exists?(entry.id)).to be true
+          expect(Diary.exists?(diary_id)).to be true
+          expect(entry.reload.content).to eq("")
+          expect(entry.diary_attachments).to be_empty
+        end
       end
     end
   end
