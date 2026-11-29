@@ -114,13 +114,5 @@ jobs:
       - name: Prepare Database
         run: bin/rails db:prepare
 
-      - name: Check Chrome sandbox
-        run: |
-          ls -l /opt/google/chrome/chrome-sandbox
-          stat -c 'owner=%U group=%G permissions=%a' /opt/google/chrome/chrome-sandbox
-
       - name: Run RSpec
-        env:
-          SE_BROWSER_VERSION: "157"
-          SE_DEBUG: "true"
         run: bundle exec rspec

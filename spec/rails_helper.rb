@@ -10,6 +10,26 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 require_relative "support/request_authentication_helpers"
 require_relative "support/system_authentication_helpers"
+
+# Capybara 3.40.0とChromeDriver 158以降のreset!の互換性問題への暫定対応。
+# https://github.com/teamcapybara/capybara/issues/2865
+# Capybara更新時に、このパッチが不要になったか確認する。
+if Gem.loaded_specs.fetch('capybara').version == Gem::Version.new('3.40.0')
+  Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+    def reset!
+      return unless @browser
+      return super if chromedriver_version < 158
+
+      standard_reset = Capybara::Selenium::Driver.instance_method(:reset!)
+      switch_to_window(window_handles.first)
+      window_handles.drop(1).each do |handle|
+        within_given_window(handle) { standard_reset.bind_call(self) }
+        close_window(handle)
+      end
+      standard_reset.bind_call(self)
+    end
+  end)
+end
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
