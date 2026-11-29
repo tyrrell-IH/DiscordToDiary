@@ -79,4 +79,16 @@ RSpec.describe "Diary entry edit", type: :system do
       expect(page).to have_css('img[src*="keep.png"]')
     end
   end
+
+  it "returns to the diary without saving changes" do
+    visit edit_diary_entry_path(entry)
+
+    fill_in "本文", with: "保存しない本文"
+    click_link "日記詳細へ戻る"
+
+    expect(page).to have_current_path(diary_path(diary))
+    expect(page).to have_content("編集前の本文")
+    expect(page).not_to have_content("保存しない本文")
+    expect(entry.reload.content).to eq("編集前の本文")
+  end
 end
