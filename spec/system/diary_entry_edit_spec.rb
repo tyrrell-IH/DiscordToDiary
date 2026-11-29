@@ -49,4 +49,34 @@ RSpec.describe "Diary entry edit", type: :system do
     expect(page).not_to have_content("編集前の本文")
     expect(page).to have_content("投稿を更新しました")
   end
+
+  context "when the entry has attachments" do
+    let!(:attachment_to_remove) do
+      FactoryBot.create(:diary_attachment, :with_image,
+                        diary_entry: entry,
+                        position: 0,
+                        image_filename: "remove.png")
+    end
+
+    let!(:attachment_to_keep) do
+      FactoryBot.create(:diary_attachment, :with_image,
+                        diary_entry: entry,
+                        position: 1,
+                        image_filename: "keep.png")
+    end
+
+    it "removes only the selected attachment" do
+      visit edit_diary_entry_path(entry)
+
+      expect(page).to have_css('img[src*="remove.png"]')
+      expect(page).to have_css('img[src*="keep.png"]')
+
+      check "remove_attachment_#{attachment_to_remove.id}"
+      click_button "変更した内容で保存"
+
+      expect(page).to have_current_path(diary_path(diary))
+      expect(page).not_to have_css('img[src*="remove.png"]')
+      expect(page).to have_css('img[src*="keep.png"]')
+    end
+  end
 end
