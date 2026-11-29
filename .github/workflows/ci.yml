@@ -117,4 +117,5 @@ jobs:
       - name: Run RSpec
         env:
           SE_BROWSER_VERSION: "157"
+          SE_DEBUG: "true"
         run: bundle exec rspec
