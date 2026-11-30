@@ -1,1 +1,9 @@
-<%= button_to "ログインする", "/auth/discord", method: :post,  data: {turbo: false}%>
+<div class="login">
+  <div class="login-actions">
+    <%= button_to "Discordでログイン",
+                  "/auth/discord",
+                  method: :post,
+                  data: { turbo: false },
+                  class: "login-button" %>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.login {
+    width: 100%;
+    max-width: 800px;
+    margin-inline: auto;
+    padding-top: 16px;
+}
+
+.login-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.login-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #303030;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #484848;
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #2196f3;
+    outline-offset: 3px;
+}
