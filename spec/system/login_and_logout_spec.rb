@@ -29,7 +29,7 @@ RSpec.describe "Login and logout", type: :system do
 
   it "logs the user in and logs them out" do
     visit login_path
-    click_button "ログインする"
+    click_button "Discordでログイン"
 
     expect(page).to have_content(auth_info.info.name)
     user = User.find_by!(discord_user_id: auth_info.uid)
@@ -38,6 +38,6 @@ RSpec.describe "Login and logout", type: :system do
     click_button "ログアウト"
 
     expect(page).to have_current_path(login_path)
-    expect(page).to have_content("ログインする")
+    expect(page).to have_content("Discordでログイン")
   end
 end
