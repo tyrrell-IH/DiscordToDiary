@@ -28,6 +28,8 @@ class DiaryEntriesController < ApplicationController
     render :edit, status: :unprocessable_entity
   end
 
+  def destroy; end
+
   private
 
   def diary_entry_params
