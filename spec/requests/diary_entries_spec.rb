@@ -187,11 +187,28 @@ RSpec.describe "DiaryEntries", type: :request do
 
   describe "DELETE /diary_entries/:id" do
     context "when the viewer is the owner" do
+      before do
+        log_in_as(diary_owner)
+      end
+
       context "when other entries remain in the diary" do
-        # 指定したentryが削除される
-        # 同じdiaryの別entryとdiary自体は残る
-        # 303で日記詳細へリダイレクトされる
-        # 「投稿を削除しました」のflashが設定される
+        let!(:another_entry) do
+          FactoryBot.create(:diary_entry, diary: diary)
+        end
+
+        it "deletes only the specified entry and redirects to the diary" do
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryEntry, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(DiaryEntry.exists?(another_entry.id)).to be true
+          expect(Diary.exists?(diary.id)).to be true
+
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(diary_path(diary))
+          expect(flash[:notice]).to eq("投稿を削除しました")
+        end
       end
 
       context "when the entry is the last one in the diary" do
