@@ -231,7 +231,18 @@ RSpec.describe "DiaryEntries", type: :request do
       end
 
       context "when the entry has attachments" do
-        # entryに紐づくDiaryAttachmentも削除される
+        let!(:attachment) do
+          FactoryBot.create(:diary_attachment, diary_entry: entry)
+        end
+
+        it "deletes the associated attachment along with the entry" do
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryAttachment, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(DiaryAttachment.exists?(attachment.id)).to be false
+        end
       end
     end
 
