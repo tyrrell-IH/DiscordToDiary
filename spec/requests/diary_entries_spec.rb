@@ -184,4 +184,34 @@ RSpec.describe "DiaryEntries", type: :request do
       end
     end
   end
+
+  describe "DELETE /diary_entries/:id" do
+    context "when the viewer is the owner" do
+      context "when other entries remain in the diary" do
+        # 指定したentryが削除される
+        # 同じdiaryの別entryとdiary自体は残る
+        # 303で日記詳細へリダイレクトされる
+        # 「投稿を削除しました」のflashが設定される
+      end
+
+      context "when the entry is the last one in the diary" do
+        # entryとdiaryが削除される
+        # 303で元の年月の日記一覧へリダイレクトされる
+      end
+
+      context "when the entry has attachments" do
+        # entryに紐づくDiaryAttachmentも削除される
+      end
+    end
+
+    context "when the viewer is logged in as another user" do
+      # 404が返る
+      # entry・diary・添付が削除されない
+    end
+
+    context "when the viewer is not logged in" do
+      # 404が返る
+      # entry・diary・添付が削除されない
+    end
+  end
 end
