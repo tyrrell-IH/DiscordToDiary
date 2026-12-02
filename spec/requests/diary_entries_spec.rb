@@ -212,8 +212,22 @@ RSpec.describe "DiaryEntries", type: :request do
       end
 
       context "when the entry is the last one in the diary" do
-        # entryとdiaryが削除される
-        # 303で元の年月の日記一覧へリダイレクトされる
+        it "deletes the entry and diary and redirects to the diary list for the same month" do
+          diary_month = diary.date.strftime("%Y-%m")
+
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryEntry, :count).by(-1)
+                                         .and change(Diary, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(Diary.exists?(diary.id)).to be false
+
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(
+                                user_diaries_path(diary_owner, diary_month: diary_month)
+                              )
+        end
       end
 
       context "when the entry has attachments" do
