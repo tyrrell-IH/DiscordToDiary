@@ -247,13 +247,39 @@ RSpec.describe "DiaryEntries", type: :request do
     end
 
     context "when the viewer is logged in as another user" do
-      # 404が返る
-      # entry・diary・添付が削除されない
+      let(:viewer) { FactoryBot.create(:user) }
+
+      let!(:attachment) do
+        FactoryBot.create(:diary_attachment, diary_entry: entry)
+      end
+
+      it "returns 404 and does not delete the entry, diary, or attachment" do
+        log_in_as(viewer)
+
+        delete diary_entry_path(entry)
+
+        expect(response).to have_http_status(:not_found)
+
+        expect(DiaryEntry.exists?(entry.id)).to be true
+        expect(Diary.exists?(diary.id)).to be true
+        expect(DiaryAttachment.exists?(attachment.id)).to be true
+      end
     end
 
     context "when the viewer is not logged in" do
-      # 404が返る
-      # entry・diary・添付が削除されない
+      let!(:attachment) do
+        FactoryBot.create(:diary_attachment, diary_entry: entry)
+      end
+
+      it "returns 404 and does not delete the entry, diary, or attachment" do
+        delete diary_entry_path(entry)
+
+        expect(response).to have_http_status(:not_found)
+
+        expect(DiaryEntry.exists?(entry.id)).to be true
+        expect(Diary.exists?(diary.id)).to be true
+        expect(DiaryAttachment.exists?(attachment.id)).to be true
+      end
     end
   end
 end
