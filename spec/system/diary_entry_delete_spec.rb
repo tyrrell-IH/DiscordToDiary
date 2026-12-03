@@ -47,11 +47,40 @@ RSpec.describe "Diary entry delete", type: :system do
                           content: "残す投稿")
       end
 
-      it "deletes only the selected entry and shows the diary"
+      it "deletes only the selected entry and shows the diary" do
+        visit diary_path(diary)
+
+        accept_confirm do
+          within(".diary-detail-entry", text: "削除する投稿") do
+            click_button "削除"
+          end
+        end
+
+        expect(page).to have_content("投稿を削除しました")
+        expect(page).to have_current_path(diary_path(diary))
+        expect(page).not_to have_content("削除する投稿")
+        expect(page).to have_content("残す投稿")
+      end
     end
 
     context "when the entry is the last one in the diary" do
-      it "deletes the diary and shows the diary list for the same month"
+      it "deletes the diary and shows the diary list for the same month" do
+        visit diary_path(diary)
+
+        accept_confirm do
+          click_button "削除"
+        end
+
+        expect(page).to have_current_path(
+                          user_diaries_path(
+                            diary_owner,
+                            diary_month: diary.date.strftime("%Y-%m")
+                          )
+                        )
+        expect(page).to have_content("投稿を削除しました")
+        expect(page).to have_content("2026年1月分の日記")
+        expect(page).to have_content("日記がありません。")
+      end
     end
 
     context "when deletion is canceled" do
