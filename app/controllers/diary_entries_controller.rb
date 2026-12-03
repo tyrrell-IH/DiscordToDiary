@@ -35,6 +35,7 @@ class DiaryEntriesController < ApplicationController
     diary = @entry.diary
 
     DiaryEntry.transaction do
+      diary.lock!
       @entry.destroy!
       diary.destroy! unless diary.diary_entries.exists?
     end
