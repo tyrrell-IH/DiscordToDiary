@@ -106,10 +106,20 @@ RSpec.describe "Diary entry delete", type: :system do
       log_in_as(viewer)
     end
 
-    it "does not show a delete button"
+    it "does not show a delete button" do
+      visit diary_path(diary)
+
+      expect(page).to have_content(entry.content)
+      expect(page).not_to have_button("削除")
+    end
   end
 
   context "when the viewer is not logged in" do
-    it "does not show a delete button"
+    it "does not show a delete button" do
+      visit diary_path(diary)
+
+      expect(page).to have_content(entry.content)
+      expect(page).not_to have_button("削除")
+    end
   end
 end
