@@ -84,7 +84,18 @@ RSpec.describe "Diary entry delete", type: :system do
     end
 
     context "when deletion is canceled" do
-      it "keeps the entry and stays on the diary detail page"
+      it "keeps the entry and stays on the diary detail page" do
+        visit diary_path(diary)
+
+        dismiss_confirm do
+          click_button "削除"
+        end
+
+        expect(page).to have_current_path(diary_path(diary))
+        expect(page).to have_content("削除する投稿")
+        expect(page).to have_button("削除")
+        expect(page).not_to have_content("投稿を削除しました")
+      end
     end
   end
 
