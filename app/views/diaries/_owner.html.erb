@@ -1,7 +1,16 @@
 <div class="diary-owner">
-  <%= image_tag user.avatar_url, class: "diary-owner-avatar" %>
+  <% if user.avatar_url.present? %>
+    <%= image_tag user.avatar_url,
+                  alt: "",
+                  class: "diary-owner-avatar" %>
+  <% else %>
+    <span class="diary-owner-avatar diary-owner-avatar-fallback"
+          aria-hidden="true">
+      <%= user.display_name.to_s.strip.first.presence || "?" %>
+    </span>
+  <% end %>
+
   <span class="diary-owner-name">
     <%= user.display_name %>
   </span>
 </div>
-
