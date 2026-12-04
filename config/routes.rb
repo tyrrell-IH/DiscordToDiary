@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   resources :diaries, only: [ :show ]
   resources :diary_entries, only: [ :edit, :update, :destroy ]
 
+  root "home#index"
+
   get "/login", to: "sessions#new", as: "login"
   delete "/logout", to: "sessions#destroy", as: "logout"
 
