@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   end
 
   resources :diaries, only: [ :show ]
-  resources :diary_entries, only: [ :edit, :update ]
+  resources :diary_entries, only: [ :edit, :update, :destroy ]
 
   get "/login", to: "sessions#new", as: "login"
   delete "/logout", to: "sessions#destroy", as: "logout"

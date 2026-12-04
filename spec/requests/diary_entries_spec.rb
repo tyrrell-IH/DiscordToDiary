@@ -184,4 +184,102 @@ RSpec.describe "DiaryEntries", type: :request do
       end
     end
   end
+
+  describe "DELETE /diary_entries/:id" do
+    context "when the viewer is the owner" do
+      before do
+        log_in_as(diary_owner)
+      end
+
+      context "when other entries remain in the diary" do
+        let!(:another_entry) do
+          FactoryBot.create(:diary_entry, diary: diary)
+        end
+
+        it "deletes only the specified entry and redirects to the diary" do
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryEntry, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(DiaryEntry.exists?(another_entry.id)).to be true
+          expect(Diary.exists?(diary.id)).to be true
+
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(diary_path(diary))
+          expect(flash[:notice]).to eq("投稿を削除しました")
+        end
+      end
+
+      context "when the entry is the last one in the diary" do
+        it "deletes the entry and diary and redirects to the diary list for the same month" do
+          diary_month = diary.date.strftime("%Y-%m")
+
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryEntry, :count).by(-1)
+                                         .and change(Diary, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(Diary.exists?(diary.id)).to be false
+
+          expect(response).to have_http_status(:see_other)
+          expect(response).to redirect_to(
+                                user_diaries_path(diary_owner, diary_month: diary_month)
+                              )
+        end
+      end
+
+      context "when the entry has attachments" do
+        let!(:attachment) do
+          FactoryBot.create(:diary_attachment, diary_entry: entry)
+        end
+
+        it "deletes the associated attachment along with the entry" do
+          expect {
+            delete diary_entry_path(entry)
+          }.to change(DiaryAttachment, :count).by(-1)
+
+          expect(DiaryEntry.exists?(entry.id)).to be false
+          expect(DiaryAttachment.exists?(attachment.id)).to be false
+        end
+      end
+    end
+
+    context "when the viewer is logged in as another user" do
+      let(:viewer) { FactoryBot.create(:user) }
+
+      let!(:attachment) do
+        FactoryBot.create(:diary_attachment, diary_entry: entry)
+      end
+
+      it "returns 404 and does not delete the entry, diary, or attachment" do
+        log_in_as(viewer)
+
+        delete diary_entry_path(entry)
+
+        expect(response).to have_http_status(:not_found)
+
+        expect(DiaryEntry.exists?(entry.id)).to be true
+        expect(Diary.exists?(diary.id)).to be true
+        expect(DiaryAttachment.exists?(attachment.id)).to be true
+      end
+    end
+
+    context "when the viewer is not logged in" do
+      let!(:attachment) do
+        FactoryBot.create(:diary_attachment, diary_entry: entry)
+      end
+
+      it "returns 404 and does not delete the entry, diary, or attachment" do
+        delete diary_entry_path(entry)
+
+        expect(response).to have_http_status(:not_found)
+
+        expect(DiaryEntry.exists?(entry.id)).to be true
+        expect(Diary.exists?(diary.id)).to be true
+        expect(DiaryAttachment.exists?(attachment.id)).to be true
+      end
+    end
+  end
 end

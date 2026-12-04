@@ -203,7 +203,6 @@
     justify-content: center;
     box-sizing: border-box;
     min-height: 44px;
-    margin-top: 16px;
     padding: 8px 20px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -311,4 +310,41 @@
     color: #666;
     font-size: 0.875rem;
     line-height: 1.8;
+}
+
+.diary-entry-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.diary-entry-delete-form {
+    margin: 0;
+}
+
+.diary-entry-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid #b42318;
+    background-color: #fff;
+    color: #b42318;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.diary-entry-delete-button:hover {
+    background-color: #fff1f0;
+}
+
+.diary-entry-delete-button:focus-visible {
+    outline: 2px solid #b42318;
+    outline-offset: 3px;
 }

@@ -25,9 +25,22 @@
           <% end %>
           <%= render "diaries/diary_entry", entry: entry %>
           <% if current_user == @user %>
-            <%= link_to "編集",
-                        edit_diary_entry_path(entry),
-                        class: "diary-entry-edit-link" %>
+            <div class="diary-entry-actions">
+              <%= link_to "編集",
+                          edit_diary_entry_path(entry),
+                          class: "diary-entry-edit-link" %>
+
+              <%= button_to "削除",
+                            diary_entry_path(entry),
+                            method: :delete,
+                            class: "diary-entry-delete-button",
+                            form: {
+                              class: "diary-entry-delete-form",
+                              data: {
+                                turbo_confirm: "この投稿を削除しますか？本文と添付ファイルが削除されます。Discordの元の投稿は削除されません。"
+                              }
+                            } %>
+            </div>
           <% end %>
         </div>
       <% end %>

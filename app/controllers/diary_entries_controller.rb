@@ -28,6 +28,30 @@ class DiaryEntriesController < ApplicationController
     render :edit, status: :unprocessable_entity
   end
 
+  def destroy
+    set_entry_and_user
+    raise ActiveRecord::RecordNotFound unless current_user == @user
+
+    diary = @entry.diary
+
+    DiaryEntry.transaction do
+      diary.lock!
+      @entry.destroy!
+      diary.destroy! unless diary.diary_entries.exists?
+    end
+
+    redirect_path =
+      if diary.destroyed?
+        user_diaries_path(@user, diary_month: diary.date.strftime("%Y-%m"))
+      else
+        diary_path(diary)
+      end
+
+    redirect_to redirect_path,
+                notice: "投稿を削除しました",
+                status: :see_other
+  end
+
   private
 
   def diary_entry_params
