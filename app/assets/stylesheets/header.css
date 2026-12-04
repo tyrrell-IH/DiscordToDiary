@@ -1,0 +1,19 @@
+.site-header {
+    width: 100%;
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 12px 20px;
+}
+
+.site-header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
