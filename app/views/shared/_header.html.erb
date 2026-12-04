@@ -1,7 +1,32 @@
-<header>
-  <% if current_user %>
-    <p>ログイン中: <%= current_user.discord_user_name %></p>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-header-user">
+      <% if current_user %>
+        <% if current_user.avatar_url.present? %>
+          <%= image_tag current_user.avatar_url,
+                        alt: "",
+                        class: "site-header-avatar" %>
+        <% else %>
+      <span class="site-header-avatar site-header-avatar-fallback"
+            role="img"
+            aria-label="ユーザーアイコン">
+        <%= current_user.display_name.to_s.strip.first.presence || "?" %>
+      </span>
+        <% end %>
 
-    <%= button_to "ログアウト", logout_path, method: :delete %>
-<% end %>
+        <%= button_to "ログアウト", logout_path, method: :delete %>
+      <% end %>
+    </div>
+
+    <button type="button"
+            class="site-header-menu-button"
+            aria-label="メニューを開く"
+            disabled>
+      <span class="site-header-menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
 </header>

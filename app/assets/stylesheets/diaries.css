@@ -348,3 +348,14 @@
     outline: 2px solid #b42318;
     outline-offset: 3px;
 }
+
+.diary-owner-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: #eee;
+    color: #555;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
