@@ -18,15 +18,28 @@
       <% end %>
     </div>
 
-    <button type="button"
-            class="site-header-menu-button"
-            aria-label="メニューを開く"
-            disabled>
-      <span class="site-header-menu-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
+    <div class="site-header-menu" data-controller="header-menu">
+      <button type="button"
+              class="site-header-menu-button"
+              aria-label="メニューを開く"
+              aria-expanded="false"
+              aria-controls="header-menu-panel"
+              data-header-menu-target="button"
+              data-action="click->header-menu#toggle">
+    <span class="site-header-menu-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+      </button>
+
+      <nav id="header-menu-panel"
+           class="site-header-menu-panel"
+           aria-label="ヘッダーメニュー"
+           data-header-menu-target="panel"
+           hidden>
+        <%= link_to "ホーム", root_path, class: "site-header-menu-item" %>
+      </nav>
+    </div>
   </div>
 </header>
