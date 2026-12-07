@@ -38,7 +38,18 @@
            aria-label="ヘッダーメニュー"
            data-header-menu-target="panel"
            hidden>
-        <%= link_to "ホーム", root_path, class: "site-header-menu-item" %>
+        <% if current_user %>
+          <%= button_to "ログアウト",
+                        logout_path,
+                        method: :delete,
+                        class: "site-header-menu-item",
+                        form: { class: "site-header-menu-form" } %>
+          <%= link_to "ホーム", root_path, class: "site-header-menu-item" %>
+        <% else %>
+          <%= link_to "ログイン",
+                      login_path,
+                      class: "site-header-menu-item" %>
+        <% end %>
       </nav>
     </div>
   </div>
