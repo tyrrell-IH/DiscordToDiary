@@ -7,10 +7,24 @@ RSpec.describe "Header menu", type: :system do
     end
 
     it "opens and closes the menu when the button is clicked" do
-      # 初期状態ではメニューが非表示
-      # ボタンをクリックすると表示される
-      # もう一度クリックすると非表示になる
-      # aria-expandedも開閉状態に合わせて変わる
+      expect(page).not_to have_css("#header-menu-panel")
+      expect(page).to have_css(
+                        'button.site-header-menu-button[aria-expanded="false"]'
+                      )
+
+      find("button.site-header-menu-button").click
+
+      expect(page).to have_css("#header-menu-panel")
+      expect(page).to have_css(
+                        'button.site-header-menu-button[aria-expanded="true"]'
+                      )
+
+      find("button.site-header-menu-button").click
+
+      expect(page).not_to have_css("#header-menu-panel")
+      expect(page).to have_css(
+                        'button.site-header-menu-button[aria-expanded="false"]'
+                      )
     end
 
     it "closes the menu when clicking outside" do
