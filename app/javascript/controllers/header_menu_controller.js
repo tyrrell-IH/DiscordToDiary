@@ -7,6 +7,23 @@ export default class extends Controller {
     this.setOpen(this.panelTarget.hidden)
   }
 
+  close() {
+    this.setOpen(false)
+  }
+
+  closeOutside(event) {
+    if (this.element.contains(event.target)) return
+
+    this.close()
+  }
+
+  closeWithEscape() {
+    if (this.panelTarget.hidden) return
+
+    this.close()
+    this.buttonTarget.focus()
+  }
+
   setOpen(open) {
     this.panelTarget.hidden = !open
     this.buttonTarget.setAttribute("aria-expanded", String(open))
