@@ -1,0 +1,53 @@
+require "rails_helper"
+
+RSpec.describe "Header menu", type: :system do
+  describe "opening and closing the menu" do
+    before do
+      visit login_path
+    end
+
+    it "opens and closes the menu when the button is clicked" do
+      # 初期状態ではメニューが非表示
+      # ボタンをクリックすると表示される
+      # もう一度クリックすると非表示になる
+      # aria-expandedも開閉状態に合わせて変わる
+    end
+
+    it "closes the menu when clicking outside" do
+      # メニューを開く
+      # メニュー外の要素をクリックする
+      # メニューが非表示になる
+    end
+
+    it "closes the menu and focuses the button when Escape is pressed" do
+      # メニューを開く
+      # メニュー内のリンクにフォーカスを移す
+      # Escapeキーを押す
+      # メニューが非表示になる
+      # メニューボタンにフォーカスが戻る
+    end
+  end
+
+  describe "menu items" do
+    context "when the viewer is not logged in" do
+      it "shows the login link" do
+        # ログイン画面でメニューを開く
+        # ログインリンクが表示される
+        # ホームとログアウトは表示されない
+      end
+    end
+
+    context "when the viewer is logged in" do
+      let!(:user) { FactoryBot.create(:user) }
+
+      # 既存のシステムスペックと同じ認証設定を用意する
+
+      it "shows the home link and logout button" do
+        # log_in_as(user)でログインする
+        # メニューを開く
+        # ホームリンクとログアウトボタンが表示される
+        # ログインリンクは表示されない
+      end
+    end
+  end
+end
