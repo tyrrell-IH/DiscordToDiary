@@ -41,11 +41,24 @@ RSpec.describe "Header menu", type: :system do
     end
 
     it "closes the menu and focuses the button when Escape is pressed" do
-      # メニューを開く
-      # メニュー内のリンクにフォーカスを移す
-      # Escapeキーを押す
-      # メニューが非表示になる
-      # メニューボタンにフォーカスが戻る
+      menu_button = find("button.site-header-menu-button")
+      menu_button.click
+
+      expect(page).to have_css("#header-menu-panel")
+
+      menu_button.send_keys(:tab)
+
+      expect(page).to have_css(
+                        '#header-menu-panel a:focus',
+                        text: "ログイン"
+                      )
+
+      find("#header-menu-panel a:focus").send_keys(:escape)
+
+      expect(page).not_to have_css("#header-menu-panel")
+      expect(page).to have_css(
+                        'button.site-header-menu-button[aria-expanded="false"]:focus'
+                      )
     end
   end
 
