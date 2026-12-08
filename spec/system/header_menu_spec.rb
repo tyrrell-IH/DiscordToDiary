@@ -28,9 +28,16 @@ RSpec.describe "Header menu", type: :system do
     end
 
     it "closes the menu when clicking outside" do
-      # メニューを開く
-      # メニュー外の要素をクリックする
-      # メニューが非表示になる
+      find("button.site-header-menu-button").click
+
+      expect(page).to have_css("#header-menu-panel")
+
+      find("h1").click
+
+      expect(page).not_to have_css("#header-menu-panel")
+      expect(page).to have_css(
+                        'button.site-header-menu-button[aria-expanded="false"]'
+                      )
     end
 
     it "closes the menu and focuses the button when Escape is pressed" do
