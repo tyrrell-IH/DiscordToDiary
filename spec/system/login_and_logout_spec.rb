@@ -35,11 +35,15 @@ RSpec.describe "Login and logout", type: :system do
 
     user = User.find_by!(discord_user_id: auth_info.uid)
     expect(page).to have_current_path(user_diaries_path(user))
-    expect(page).to have_button("ログアウト")
 
-    click_button "ログアウト"
+    find("button.site-header-menu-button").click
+
+    within("#header-menu-panel") do
+      click_button "ログアウト"
+    end
 
     expect(page).to have_current_path(login_path)
+    expect(page).to have_content("ログアウトしました")
     expect(page).to have_button("Discordでログイン")
   end
 end

@@ -13,20 +13,46 @@
         <%= current_user.display_name.to_s.strip.first.presence || "?" %>
       </span>
         <% end %>
-
-        <%= button_to "ログアウト", logout_path, method: :delete %>
       <% end %>
     </div>
 
-    <button type="button"
-            class="site-header-menu-button"
-            aria-label="メニューを開く"
-            disabled>
-      <span class="site-header-menu-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
+    <div class="site-header-menu"
+         data-controller="header-menu"
+         data-action="click@window->header-menu#closeOutside
+                  keydown.esc@window->header-menu#closeWithEscape
+                  turbo:before-cache@document->header-menu#close">
+      <button type="button"
+              class="site-header-menu-button"
+              aria-label="メニューを開く"
+              aria-expanded="false"
+              aria-controls="header-menu-panel"
+              data-header-menu-target="button"
+              data-action="click->header-menu#toggle">
+    <span class="site-header-menu-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+      </button>
+
+      <nav id="header-menu-panel"
+           class="site-header-menu-panel"
+           aria-label="ヘッダーメニュー"
+           data-header-menu-target="panel"
+           hidden>
+        <% if current_user %>
+          <%= button_to "ログアウト",
+                        logout_path,
+                        method: :delete,
+                        class: "site-header-menu-item",
+                        form: { class: "site-header-menu-form" } %>
+          <%= link_to "ホーム", root_path, class: "site-header-menu-item" %>
+        <% else %>
+          <%= link_to "ログイン",
+                      login_path,
+                      class: "site-header-menu-item" %>
+        <% end %>
+      </nav>
+    </div>
   </div>
 </header>

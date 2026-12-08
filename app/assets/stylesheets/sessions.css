@@ -29,3 +29,13 @@
     outline: 3px solid #2196f3;
     outline-offset: 3px;
 }
+
+.login-title {
+    margin: 0 0 24px;
+    color: #222;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-align: center;
+}
