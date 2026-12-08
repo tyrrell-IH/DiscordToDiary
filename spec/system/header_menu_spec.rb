@@ -65,9 +65,15 @@ RSpec.describe "Header menu", type: :system do
   describe "menu items" do
     context "when the viewer is not logged in" do
       it "shows the login link" do
-        # ログイン画面でメニューを開く
-        # ログインリンクが表示される
-        # ホームとログアウトは表示されない
+        visit login_path
+
+        find("button.site-header-menu-button").click
+
+        within("#header-menu-panel") do
+          expect(page).to have_link("ログイン", href: login_path)
+          expect(page).not_to have_link("ホーム")
+          expect(page).not_to have_button("ログアウト")
+        end
       end
     end
 
