@@ -80,13 +80,24 @@ RSpec.describe "Header menu", type: :system do
     context "when the viewer is logged in" do
       let!(:user) { FactoryBot.create(:user) }
 
-      # 既存のシステムスペックと同じ認証設定を用意する
+      before do
+        OmniAuth.config.test_mode = true
+        log_in_as(user)
+      end
+
+      after do
+        OmniAuth.config.test_mode = false
+        OmniAuth.config.mock_auth[:discord] = nil
+      end
 
       it "shows the home link and logout button" do
-        # log_in_as(user)でログインする
-        # メニューを開く
-        # ホームリンクとログアウトボタンが表示される
-        # ログインリンクは表示されない
+        find("button.site-header-menu-button").click
+
+        within("#header-menu-panel") do
+          expect(page).to have_link("ホーム", href: root_path)
+          expect(page).to have_button("ログアウト")
+          expect(page).not_to have_link("ログイン")
+        end
       end
     end
   end
