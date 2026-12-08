@@ -13,8 +13,6 @@
         <%= current_user.display_name.to_s.strip.first.presence || "?" %>
       </span>
         <% end %>
-
-        <%= button_to "ログアウト", logout_path, method: :delete %>
       <% end %>
     </div>
 
