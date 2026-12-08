@@ -19,7 +19,7 @@
     <div class="site-header-menu"
          data-controller="header-menu"
          data-action="click@window->header-menu#closeOutside
-                  keydown.esc->header-menu#closeWithEscape
+                  keydown.esc@window->header-menu#closeWithEscape
                   turbo:before-cache@document->header-menu#close">
       <button type="button"
               class="site-header-menu-button"
