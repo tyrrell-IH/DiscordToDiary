@@ -108,3 +108,46 @@
 .site-header-menu-form {
     margin: 0;
 }
+
+.user-selection {
+    padding: 12px;
+    margin-block: 8px;
+    border-block: 1px solid #eee;
+    color: #333;
+    font-size: 0.875rem;
+}
+
+.user-selection-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.user-selection-select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    font: inherit;
+}
+
+.user-selection-submit {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background-color: #333;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.site-header-menu-loading {
+    padding: 12px;
+    color: #666;
+    font-size: 0.875rem;
+}
