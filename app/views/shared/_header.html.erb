@@ -40,6 +40,11 @@
            aria-label="ヘッダーメニュー"
            data-header-menu-target="panel"
            hidden>
+        <%= turbo_frame_tag "user-selection",
+                            src: users_path,
+                            loading: :lazy do %>
+          <p class="site-header-menu-loading">ユーザーを読み込み中…</p>
+        <% end %>
         <% if current_user %>
           <%= button_to "ログアウト",
                         logout_path,

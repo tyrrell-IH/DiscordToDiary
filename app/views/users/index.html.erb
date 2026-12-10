@@ -1,0 +1,28 @@
+<%= turbo_frame_tag "user-selection" do %>
+  <div class="user-selection">
+    <% if @users.any? %>
+      <%= form_with url: users_path,
+                    method: :get,
+                    data: { turbo_frame: "_top" } do |form| %>
+        <%= form.label :user_id,
+                       "ユーザーの日記を見る",
+                       class: "user-selection-label" %>
+
+        <%= form.collection_select :user_id,
+                                   @users,
+                                   :id,
+                                   ->(user) { user_selection_label(user) },
+                                   { prompt: "ユーザーを選択" },
+                                   {
+                                     required: true,
+                                     class: "user-selection-select"
+                                   } %>
+
+        <%= form.submit "表示",
+                        class: "user-selection-submit" %>
+      <% end %>
+    <% else %>
+      <p>選択できるユーザーがいません。</p>
+    <% end %>
+  </div>
+<% end %>
