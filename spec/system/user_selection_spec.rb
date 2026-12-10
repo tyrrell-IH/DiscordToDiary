@@ -21,7 +21,8 @@ RSpec.describe "User selection", type: :system do
       find("button.site-header-menu-button").click
 
       within("turbo-frame#user-selection") do
-        select diary_owner.display_name, from: "ユーザーの日記を見る"
+        select "#{diary_owner.display_name} (@#{diary_owner.discord_user_name})",
+               from: "ユーザーの日記を見る"
         click_button "表示"
       end
 
@@ -55,7 +56,8 @@ RSpec.describe "User selection", type: :system do
       find("button.site-header-menu-button").click
 
       within("turbo-frame#user-selection") do
-        select diary_owner.display_name, from: "ユーザーの日記を見る"
+        select "#{diary_owner.display_name} (@#{diary_owner.discord_user_name})",
+               from: "ユーザーの日記を見る"
         click_button "表示"
       end
 

@@ -11,7 +11,7 @@
         <%= form.collection_select :user_id,
                                    @users,
                                    :id,
-                                   :display_name,
+                                   ->(user) { user_selection_label(user) },
                                    { prompt: "ユーザーを選択" },
                                    {
                                      required: true,
