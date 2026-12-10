@@ -1,15 +1,13 @@
 class UsersController < ApplicationController
   def index
-    visible_diaries =
+    @users =
       if current_user
-        Diary.where(visibility: [ :everyone, :members_only ])
-             .or(Diary.where(user_id: current_user.id))
+        User.with_diaries_visible_to(current_user)
       else
-        Diary.where(visibility: :everyone)
+        User.with_public_diaries
       end
 
-    @users = User.where(id: visible_diaries.select(:user_id))
-                 .order(:id)
+    @users = @users.order(:id)
 
     if params[:user_id].present?
       user = @users.find(params[:user_id])

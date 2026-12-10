@@ -117,4 +117,59 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe "users with visible diaries" do
+    let(:user_with_public) { FactoryBot.create(:user) }
+    let(:user_with_members_only) { FactoryBot.create(:user) }
+    let(:user_with_private) { FactoryBot.create(:user) }
+
+    let!(:user_without_diaries) { FactoryBot.create(:user) }
+
+    before do
+      FactoryBot.create_list(
+        :diary,
+        2,
+        user: user_with_public,
+        visibility: :everyone
+      )
+      FactoryBot.create(
+        :diary,
+        user: user_with_members_only,
+        visibility: :members_only
+      )
+      FactoryBot.create(
+        :diary,
+        user: user_with_private,
+        visibility: :only_me
+      )
+    end
+
+    describe ".with_public_diaries" do
+      it "returns only users with public diaries" do
+        expect(User.with_public_diaries)
+          .to contain_exactly(user_with_public)
+      end
+    end
+
+    describe ".with_diaries_visible_to" do
+      let(:viewer) { FactoryBot.create(:user) }
+
+      before do
+        FactoryBot.create(
+          :diary,
+          user: viewer,
+          visibility: :only_me
+        )
+      end
+
+      it "returns only users with diaries visible to the viewer" do
+        expect(User.with_diaries_visible_to(viewer))
+          .to contain_exactly(
+                viewer,
+                user_with_public,
+                user_with_members_only
+              )
+      end
+    end
+  end
 end
