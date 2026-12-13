@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
   resources :users, only: [ :index ] do
+    patch :update, on: :collection
+
     resources :diaries, only: [ :index ]
   end
 
