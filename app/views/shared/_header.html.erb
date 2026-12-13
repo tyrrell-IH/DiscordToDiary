@@ -40,6 +40,10 @@
            aria-label="ヘッダーメニュー"
            data-header-menu-target="panel"
            hidden>
+
+        <% if current_user %>
+          <%= render "users/default_visibility_form" %>
+        <% end %>
         <%= turbo_frame_tag "user-selection",
                             src: users_path,
                             loading: :lazy do %>

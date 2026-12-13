@@ -1,0 +1,33 @@
+<div class="default-visibility">
+  <%= form_with model: current_user,
+                url: users_path,
+                method: :patch do |form| %>
+    <fieldset class="default-visibility-fieldset">
+      <legend class="default-visibility-title">
+        日記作成時の公開範囲
+      </legend>
+
+      <p class="default-visibility-description">
+        これから作成される日記に適用されます。既存の日記の公開範囲は変更されません。
+      </p>
+
+      <div class="default-visibility-options">
+        <% [
+             ["公開", "everyone"],
+             ["登録ユーザー限定", "members_only"],
+             ["非公開", "only_me"]
+           ].each do |label, value| %>
+          <label class="default-visibility-option">
+            <%= form.radio_button :default_visibility,
+                                  value,
+                                  required: true %>
+            <span><%= label %></span>
+          </label>
+        <% end %>
+      </div>
+
+      <%= form.submit "保存",
+                      class: "default-visibility-submit" %>
+    </fieldset>
+  <% end %>
+</div>
