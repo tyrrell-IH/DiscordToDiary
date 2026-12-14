@@ -215,3 +215,9 @@
 .default-visibility-submit:hover {
     background-color: #555;
 }
+
+.default-visibility-error {
+    margin: 8px 0 0;
+    color: #b42318;
+    font-size: 0.875rem;
+}

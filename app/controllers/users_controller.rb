@@ -24,15 +24,24 @@ class UsersController < ApplicationController
     attributes = user_params
 
     unless ALLOWED_DEFAULT_VISIBILITIES.include?(attributes[:default_visibility])
-      render plain: "公開範囲の指定が不正です。",
+      render partial: "users/default_visibility_form",
+             formats: [ :html ],
+             locals: { error: "公開範囲の指定が不正です。" },
              status: :unprocessable_entity
       return
     end
 
     if current_user.update(attributes)
-      head :no_content
+      render partial: "users/default_visibility_form",
+             formats: [ :html ]
     else
-      render plain: "デフォルト公開範囲を保存できませんでした。",
+      current_user.reload
+
+      render partial: "users/default_visibility_form",
+             formats: [ :html ],
+             locals: {
+               error: "保存できませんでした。もう一度選択してください。"
+             },
              status: :unprocessable_entity
     end
   end
