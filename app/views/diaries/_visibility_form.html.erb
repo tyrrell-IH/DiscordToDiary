@@ -7,11 +7,7 @@
       <legend>公開範囲</legend>
 
       <div class="diary-visibility-options">
-        <% [
-             ["公開", "everyone"],
-             ["登録ユーザー限定", "members_only"],
-             ["非公開", "only_me"]
-           ].each do |label, value| %>
+        <% visibility_options.each do |label, value| %>
           <%= form.button label,
                           type: "submit",
                           name: "diary[visibility]",

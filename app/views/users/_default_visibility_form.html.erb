@@ -20,11 +20,7 @@
         </p>
 
         <div class="default-visibility-options">
-          <% [
-               ["公開", "everyone"],
-               ["登録ユーザー限定", "members_only"],
-               ["非公開", "only_me"]
-             ].each do |label, value| %>
+          <% visibility_options.each do |label, value| %>
             <label class="default-visibility-option">
               <%= form.radio_button :default_visibility,
                                     value,
