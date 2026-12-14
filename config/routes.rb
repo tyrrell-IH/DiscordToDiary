@@ -5,7 +5,7 @@ Rails.application.routes.draw do
     resources :diaries, only: [ :index ]
   end
 
-  resources :diaries, only: [ :show ]
+  resources :diaries, only: [ :show, :update ]
   resources :diary_entries, only: [ :edit, :update, :destroy ]
 
   root "home#index"
