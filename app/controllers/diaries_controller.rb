@@ -46,15 +46,29 @@ class DiariesController < ApplicationController
     attributes = diary_params
 
     unless Diary.visibilities.key?(attributes[:visibility])
-      render plain: "公開範囲の指定が不正です。",
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: {
+               diary: diary,
+               error: "公開範囲の指定が不正です。"
+             },
              status: :unprocessable_content
       return
     end
 
     if diary.update(attributes)
-      head :no_content
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: { diary: diary }
     else
-      render plain: "公開範囲を保存できませんでした。",
+      diary.reload
+
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: {
+               diary: diary,
+               error: "公開範囲を保存できませんでした。"
+             },
              status: :unprocessable_content
     end
   end

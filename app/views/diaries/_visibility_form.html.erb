@@ -1,29 +1,37 @@
-<%= form_with model: diary,
-              url: diary_path(diary),
-              method: :patch,
-              class: "diary-visibility-form" do |form| %>
-  <fieldset class="diary-visibility-fieldset">
-    <legend>公開範囲</legend>
+<%= turbo_frame_tag dom_id(diary, :visibility) do %>
+  <%= form_with model: diary,
+                url: diary_path(diary),
+                method: :patch,
+                class: "diary-visibility-form" do |form| %>
+    <fieldset class="diary-visibility-fieldset">
+      <legend>公開範囲</legend>
 
-    <div class="diary-visibility-options">
-      <% [
-           ["公開", "everyone"],
-           ["登録ユーザー限定", "members_only"],
-           ["非公開", "only_me"]
-         ].each do |label, value| %>
-        <%= form.button label,
-                        type: "submit",
-                        name: "diary[visibility]",
-                        value: value,
-                        class: "diary-visibility-button",
-                        aria: {
-                          pressed: diary.visibility == value
-                        } %>
-      <% end %>
-    </div>
+      <div class="diary-visibility-options">
+        <% [
+             ["公開", "everyone"],
+             ["登録ユーザー限定", "members_only"],
+             ["非公開", "only_me"]
+           ].each do |label, value| %>
+          <%= form.button label,
+                          type: "submit",
+                          name: "diary[visibility]",
+                          value: value,
+                          class: "diary-visibility-button",
+                          aria: {
+                            pressed: diary.visibility == value
+                          } %>
+        <% end %>
+      </div>
 
-    <p class="diary-visibility-description">
-      選択するとすぐに保存されます。
+      <p class="diary-visibility-description">
+        選択するとすぐに保存されます。
+      </p>
+    </fieldset>
+  <% end %>
+
+  <% if local_assigns[:error].present? %>
+    <p class="diary-visibility-error" role="alert">
+      <%= error %>
     </p>
-  </fieldset>
+  <% end %>
 <% end %>

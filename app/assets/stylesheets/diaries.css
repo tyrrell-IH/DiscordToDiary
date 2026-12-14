@@ -435,3 +435,21 @@
         padding-inline: 8px;
     }
 }
+
+.diary-visibility-error {
+    margin: 8px 0 0;
+    color: #b42318;
+    font-size: 0.75rem;
+}
+
+.diary-detail .diary-header > turbo-frame {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .diary-detail .diary-header > turbo-frame {
+        width: 100%;
+    }
+}
