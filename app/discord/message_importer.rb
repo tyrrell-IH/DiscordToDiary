@@ -7,6 +7,7 @@ class MessageImporter
 
   def import(user, attachment_blob_pairs)
     ActiveRecord::Base.transaction do
+      user.lock!
       diary = user.diaries.find_or_create_by!(
         date: @message.timestamp.in_time_zone.to_date
       ) do |new_diary|
