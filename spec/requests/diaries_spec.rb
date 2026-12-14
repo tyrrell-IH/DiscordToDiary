@@ -272,4 +272,29 @@ RSpec.describe "Diaries", type: :request do
       end
     end
   end
+
+  describe "PATCH /diaries/:id" do
+    let(:headers) do
+      { "Turbo-Frame" => "visibility_diary_#{public_diary.id}" }
+    end
+
+    context "when the viewer is the owner" do
+      before do
+        log_in_as(diary_owner)
+      end
+
+      it "updates the diary's visibility" do
+        patch diary_path(public_diary),
+              params: {
+                diary: { visibility: "only_me" }
+              },
+              headers: headers
+
+        expect(response).to have_http_status(:ok)
+        expect(public_diary.reload.visibility).to eq("only_me")
+
+        assert_select "turbo-frame#visibility_diary_#{public_diary.id}"
+      end
+    end
+  end
 end
