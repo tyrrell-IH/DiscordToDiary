@@ -1,5 +1,9 @@
-<%= turbo_frame_tag "default-visibility" do %>
-  <div class="default-visibility">
+<%= turbo_frame_tag "default-visibility",
+                    data: {
+                      action: "turbo:frame-load->header-menu#visibilityLoaded"
+                    } do %>
+  <div class="default-visibility"
+       data-save-succeeded="<%= local_assigns.fetch(:saved, false) %>">
     <%= form_with model: current_user,
                   url: users_path,
                   method: :patch do |form| %>

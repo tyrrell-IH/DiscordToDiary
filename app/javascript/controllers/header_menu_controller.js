@@ -32,4 +32,15 @@ export default class extends Controller {
       open ? "メニューを閉じる" : "メニューを開く"
     )
   }
+
+  visibilityLoaded(event) {
+    const saved = event.target.querySelector(
+      '[data-save-succeeded="true"]'
+    )
+
+    if (!saved) return
+
+    this.close()
+    this.buttonTarget.focus()
+  }
 }

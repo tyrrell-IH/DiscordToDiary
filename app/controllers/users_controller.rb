@@ -33,7 +33,8 @@ class UsersController < ApplicationController
 
     if current_user.update(attributes)
       render partial: "users/default_visibility_form",
-             formats: [ :html ]
+             formats: [ :html ],
+             locals: { saved: true }
     else
       current_user.reload
 
