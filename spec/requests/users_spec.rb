@@ -124,7 +124,7 @@ RSpec.describe "Users", type: :request do
                   headers: headers
           }.not_to change { user.reload.default_visibility }
 
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           expect(response.body).to include("公開範囲の指定が不正です。")
         end
       end
@@ -144,7 +144,7 @@ RSpec.describe "Users", type: :request do
                 headers: headers
         }.not_to change { user.reload.default_visibility }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include(
                                    "保存できませんでした。もう一度選択してください。"
                                  )

@@ -27,7 +27,7 @@ class UsersController < ApplicationController
       render partial: "users/default_visibility_form",
              formats: [ :html ],
              locals: { error: "公開範囲の指定が不正です。" },
-             status: :unprocessable_entity
+             status: :unprocessable_content
       return
     end
 
@@ -43,7 +43,7 @@ class UsersController < ApplicationController
              locals: {
                error: "保存できませんでした。もう一度選択してください。"
              },
-             status: :unprocessable_entity
+             status: :unprocessable_content
     end
   end
 
