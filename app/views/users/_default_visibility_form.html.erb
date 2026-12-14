@@ -6,7 +6,10 @@
        data-save-succeeded="<%= local_assigns.fetch(:saved, false) %>">
     <%= form_with model: current_user,
                   url: users_path,
-                  method: :patch do |form| %>
+                  method: :patch,
+                  data: {
+                    header_menu_target: "visibilityForm"
+                  } do |form| %>
       <fieldset class="default-visibility-fieldset">
         <legend class="default-visibility-title">
           日記作成時の公開範囲
