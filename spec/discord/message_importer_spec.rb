@@ -63,6 +63,57 @@ RSpec.describe MessageImporter do
       expect(diary.date).to eq(Date.new(2026, 1, 2))
     end
 
+    context "when creating a new diary" do
+      it "uses the user's default visibility" do
+        user.update!(default_visibility: :members_only)
+
+        importer.import(user, [])
+
+        diary = DiaryEntry.find_by!(
+          discord_message_id: message.id.to_s
+        ).diary
+
+        expect(diary.visibility).to eq("members_only")
+      end
+
+      it "uses only_me when the default visibility is unconfigured" do
+        user.update!(default_visibility: :unconfigured)
+
+        importer.import(user, [])
+
+        diary = DiaryEntry.find_by!(
+          discord_message_id: message.id.to_s
+        ).diary
+
+        expect(diary.visibility).to eq("only_me")
+      end
+    end
+
+    context "when the diary already exists" do
+      it "keeps the existing visibility after the user's default changes" do
+        user.update!(default_visibility: :only_me)
+
+        diary = FactoryBot.create(
+          :diary,
+          user: user,
+          date: Date.new(2026, 1, 2),
+          visibility: :only_me
+        )
+
+        user.update!(default_visibility: :everyone)
+
+        expect {
+          importer.import(user, [])
+        }.not_to change { diary.reload.visibility }
+
+        entry = DiaryEntry.find_by!(
+          discord_message_id: message.id.to_s
+        )
+
+        expect(entry.diary).to eq(diary)
+      end
+    end
+
     context "when attachment fails" do
       before do
         allow_any_instance_of(ActiveStorage::Attached::One)

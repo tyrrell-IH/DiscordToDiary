@@ -1,10 +1,16 @@
-import { Controller } from "@hotwired/stimulus"
+import {Controller} from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["button", "panel"]
+  static targets = ["button", "panel", "visibilityForm"]
 
   toggle() {
-    this.setOpen(this.panelTarget.hidden)
+    const open = this.panelTarget.hidden
+
+    if (open && this.hasVisibilityFormTarget) {
+      this.visibilityFormTarget.reset()
+    }
+
+    this.setOpen(open)
   }
 
   close() {
@@ -31,5 +37,16 @@ export default class extends Controller {
       "aria-label",
       open ? "メニューを閉じる" : "メニューを開く"
     )
+  }
+
+  visibilityLoaded(event) {
+    const saved = event.target.querySelector(
+      '[data-save-succeeded="true"]'
+    )
+
+    if (!saved) return
+
+    this.close()
+    this.buttonTarget.focus()
   }
 }

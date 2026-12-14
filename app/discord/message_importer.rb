@@ -7,7 +7,17 @@ class MessageImporter
 
   def import(user, attachment_blob_pairs)
     ActiveRecord::Base.transaction do
-      diary = user.diaries.find_or_create_by!(date: @message.timestamp.in_time_zone.to_date)
+      user.lock!
+      diary = user.diaries.find_or_create_by!(
+        date: @message.timestamp.in_time_zone.to_date
+      ) do |new_diary|
+        new_diary.visibility =
+          if user.unconfigured?
+            :only_me
+          else
+            user.default_visibility
+          end
+      end
       entry = diary.diary_entries.find_or_create_by!(discord_message_id: @message.id.to_s) do |entry|
         entry.content = @message.content
         entry.posted_at = @message.timestamp
