@@ -296,5 +296,39 @@ RSpec.describe "Diaries", type: :request do
         assert_select "turbo-frame#visibility_diary_#{public_diary.id}"
       end
     end
+
+    context "when the viewer is logged in as another user" do
+      let(:viewer) { FactoryBot.create(:user) }
+
+      before do
+        log_in_as(viewer)
+      end
+
+      it "returns 404 without changing the diary's visibility" do
+        expect {
+          patch diary_path(public_diary),
+                params: {
+                  diary: { visibility: "only_me" }
+                },
+                headers: headers
+        }.not_to change { public_diary.reload.visibility }
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    context "when the viewer is not logged in" do
+      it "returns 404 without changing the diary's visibility" do
+        expect {
+          patch diary_path(public_diary),
+                params: {
+                  diary: { visibility: "only_me" }
+                },
+                headers: headers
+        }.not_to change { public_diary.reload.visibility }
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
   end
 end
