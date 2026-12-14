@@ -331,6 +331,23 @@ RSpec.describe "Diaries", type: :request do
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("公開範囲の指定が不正です。")
       end
+
+      it "shows an error when saving fails" do
+        allow_any_instance_of(Diary)
+          .to receive(:update)
+                .and_return(false)
+
+        expect {
+          patch diary_path(public_diary),
+                params: {
+                  diary: { visibility: "only_me" }
+                },
+                headers: headers
+        }.not_to change { public_diary.reload.visibility }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("公開範囲を保存できませんでした。")
+      end
     end
 
     context "when the viewer is logged in as another user" do
