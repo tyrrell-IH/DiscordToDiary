@@ -318,6 +318,19 @@ RSpec.describe "Diaries", type: :request do
                                          date: original_date
                                        )
       end
+
+      it "rejects an invalid visibility without changing the diary" do
+        expect {
+          patch diary_path(public_diary),
+                params: {
+                  diary: { visibility: "invalid" }
+                },
+                headers: headers
+        }.not_to change { public_diary.reload.visibility }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("公開範囲の指定が不正です。")
+      end
     end
 
     context "when the viewer is logged in as another user" do
