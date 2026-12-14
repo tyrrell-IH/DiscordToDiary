@@ -295,6 +295,29 @@ RSpec.describe "Diaries", type: :request do
 
         assert_select "turbo-frame#visibility_diary_#{public_diary.id}"
       end
+
+      it "updates only the diary's visibility" do
+        another_user = FactoryBot.create(:user)
+        original_date = public_diary.date
+
+        patch diary_path(public_diary),
+              params: {
+                diary: {
+                  visibility: "only_me",
+                  user_id: another_user.id,
+                  date: "2026-02-01"
+                }
+              },
+              headers: headers
+
+        expect(response).to have_http_status(:ok)
+
+        expect(public_diary.reload).to have_attributes(
+                                         visibility: "only_me",
+                                         user_id: diary_owner.id,
+                                         date: original_date
+                                       )
+      end
     end
 
     context "when the viewer is logged in as another user" do
