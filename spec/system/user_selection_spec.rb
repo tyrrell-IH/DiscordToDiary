@@ -55,6 +55,8 @@ RSpec.describe "User selection", type: :system do
     it "opens the selected user's members-only diary list" do
       find("button.site-header-menu-button").click
 
+      find("#header-menu-panel").scroll_to(:bottom)
+
       within("turbo-frame#user-selection") do
         select "#{diary_owner.display_name} (@#{diary_owner.discord_user_name})",
                from: "ユーザーの日記を見る"
