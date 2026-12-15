@@ -415,12 +415,6 @@
     outline-offset: 2px;
 }
 
-.diary-visibility-description {
-    margin: 8px 0 0;
-    color: #666;
-    font-size: 0.75rem;
-}
-
 @media (max-width: 600px) {
     .diary-detail .diary-header {
         flex-wrap: wrap;

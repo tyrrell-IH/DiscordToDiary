@@ -4,7 +4,7 @@
                 method: :patch,
                 class: "diary-visibility-form" do |form| %>
     <fieldset class="diary-visibility-fieldset">
-      <legend>公開範囲</legend>
+      <legend class="sr-only">公開範囲</legend>
 
       <div class="diary-visibility-options">
         <% visibility_options.each do |label, value| %>
@@ -18,10 +18,6 @@
                           } %>
         <% end %>
       </div>
-
-      <p class="diary-visibility-description">
-        選択するとすぐに保存されます。
-      </p>
     </fieldset>
   <% end %>
 
