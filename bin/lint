@@ -1,6 +1,3 @@
 #!/bin/zsh
 
-bundle exec rubocop -a
-
-echo "Running ESLint..."
-npx eslint app/javascript --fix
+bundle exec rubocop -a && npx eslint app/javascript --fix
