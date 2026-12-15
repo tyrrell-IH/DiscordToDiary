@@ -59,4 +59,40 @@ RSpec.describe "Diary visibility", type: :system do
       end
     end
   end
+
+  context "when the viewer is logged in as another user" do
+    let(:viewer) { FactoryBot.create(:user) }
+
+    before do
+      OmniAuth.config.test_mode = true
+      log_in_as(viewer)
+    end
+
+    after do
+      OmniAuth.config.test_mode = false
+      OmniAuth.config.mock_auth[:discord] = nil
+    end
+
+    it "shows the diary without visibility controls" do
+      visit diary_path(diary)
+
+      expect(page).to have_css(
+                        "h1.diary-date",
+                        text: I18n.l(diary.date, format: :diary)
+                      )
+      expect(page).not_to have_css(".diary-visibility-form")
+    end
+  end
+
+  context "when the viewer is not logged in" do
+    it "shows the diary without visibility controls" do
+      visit diary_path(diary)
+
+      expect(page).to have_css(
+                        "h1.diary-date",
+                        text: I18n.l(diary.date, format: :diary)
+                      )
+      expect(page).not_to have_css(".diary-visibility-form")
+    end
+  end
 end
