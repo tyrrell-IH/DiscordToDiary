@@ -2,8 +2,16 @@
   <%= form_with model: diary,
                 url: diary_path(diary),
                 method: :patch,
-                class: "diary-visibility-form" do |form| %>
-    <fieldset class="diary-visibility-fieldset">
+                class: "diary-visibility-form",
+                data: {
+                  controller: "diary-visibility",
+                  action: [
+                    "turbo:submit-start->diary-visibility#start",
+                    "turbo:submit-end->diary-visibility#finish"
+                  ].join(" ")
+                } do |form| %>
+    <fieldset class="diary-visibility-fieldset"
+              data-diary-visibility-target="fieldset">
       <legend class="sr-only">公開範囲</legend>
 
       <div class="diary-visibility-options">

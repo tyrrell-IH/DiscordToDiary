@@ -447,3 +447,8 @@
         width: 100%;
     }
 }
+
+.diary-visibility-fieldset:disabled .diary-visibility-button {
+    opacity: 0.6;
+    cursor: wait;
+}
