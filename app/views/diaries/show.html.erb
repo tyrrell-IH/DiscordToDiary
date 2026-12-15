@@ -13,6 +13,10 @@
       <h1 class="diary-date">
         <%= l(@diary.date, format: :diary) %>
       </h1>
+
+      <% if current_user == @diary.user %>
+        <%= render "diaries/visibility_form", diary: @diary %>
+      <% end %>
     </header>
 
     <div class="diary-detail-entries">

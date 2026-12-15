@@ -39,6 +39,40 @@ class DiariesController < ApplicationController
     @user = @diary.user
   end
 
+  def update
+    raise ActiveRecord::RecordNotFound unless current_user
+
+    diary = current_user.diaries.find(params[:id])
+    attributes = diary_params
+
+    unless Diary.visibilities.key?(attributes[:visibility])
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: {
+               diary: diary,
+               error: "公開範囲の指定が不正です。"
+             },
+             status: :unprocessable_content
+      return
+    end
+
+    if diary.update(attributes)
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: { diary: diary }
+    else
+      diary.reload
+
+      render partial: "diaries/visibility_form",
+             formats: [ :html ],
+             locals: {
+               diary: diary,
+               error: "公開範囲を保存できませんでした。"
+             },
+             status: :unprocessable_content
+    end
+  end
+
   private
 
   def parse_diary_month(diary_month)
@@ -56,5 +90,9 @@ class DiariesController < ApplicationController
     else
       diary_scope.where(visibility: "everyone")
     end
+  end
+
+  def diary_params
+    params.require(:diary).permit(:visibility)
   end
 end

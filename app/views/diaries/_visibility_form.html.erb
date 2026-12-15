@@ -1,0 +1,37 @@
+<%= turbo_frame_tag dom_id(diary, :visibility) do %>
+  <%= form_with model: diary,
+                url: diary_path(diary),
+                method: :patch,
+                class: "diary-visibility-form",
+                data: {
+                  controller: "diary-visibility",
+                  action: [
+                    "turbo:submit-start->diary-visibility#start",
+                    "turbo:submit-end->diary-visibility#finish"
+                  ].join(" ")
+                } do |form| %>
+    <fieldset class="diary-visibility-fieldset"
+              data-diary-visibility-target="fieldset">
+      <legend class="sr-only">公開範囲</legend>
+
+      <div class="diary-visibility-options">
+        <% visibility_options.each do |label, value| %>
+          <%= form.button label,
+                          type: "submit",
+                          name: "diary[visibility]",
+                          value: value,
+                          class: "diary-visibility-button",
+                          aria: {
+                            pressed: diary.visibility == value
+                          } %>
+        <% end %>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <% if local_assigns[:error].present? %>
+    <p class="diary-visibility-error" role="alert">
+      <%= error %>
+    </p>
+  <% end %>
+<% end %>
