@@ -15,7 +15,9 @@
       <div class="diary-entry-edit-attachment">
         <% if attachment.file.attached? %>
           <% if attachment.file.image? %>
-            <%= image_tag attachment.file, class: "diary-entry-image" %>
+            <%= image_tag attachment.file,
+                          alt: "日記に添付された画像",
+                          class: "diary-entry-image" %>
           <% elsif attachment.file.video? %>
             <%= video_tag attachment.file,
                           controls: true,
