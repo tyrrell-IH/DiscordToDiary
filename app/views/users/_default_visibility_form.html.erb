@@ -1,9 +1,11 @@
+<%# locals: (saved: false, error: nil) %>
+
 <%= turbo_frame_tag "default-visibility",
                     data: {
                       action: "turbo:frame-load->header-menu#visibilityLoaded"
                     } do %>
   <div class="default-visibility"
-       data-save-succeeded="<%= local_assigns.fetch(:saved, false) %>">
+       data-save-succeeded="<%= saved %>">
     <%= form_with model: current_user,
                   url: users_path,
                   method: :patch,
@@ -34,7 +36,7 @@
                         class: "default-visibility-submit" %>
       </fieldset>
     <% end %>
-    <% if local_assigns[:error].present? %>
+    <% if error.present? %>
       <p class="default-visibility-error" role="alert">
         <%= error %>
       </p>
