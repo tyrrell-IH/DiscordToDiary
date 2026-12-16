@@ -12,7 +12,7 @@
     <% end %>
   </div>
 
-  <% diary.diary_entries.each do |entry| %>
-    <%= render "diaries/diary_entry", entry: entry %>
-  <% end %>
+  <%= render partial: "diaries/diary_entry",
+             collection: diary.diary_entries,
+             as: :entry %>
 </div>
