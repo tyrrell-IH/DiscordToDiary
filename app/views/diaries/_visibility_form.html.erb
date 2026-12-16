@@ -15,8 +15,8 @@
       <legend class="sr-only">公開範囲</legend>
 
       <div class="diary-visibility-options">
-        <% visibility_options.each do |label, value| %>
-          <%= form.button label,
+        <% visibility_options.each do |option_label, value| %>
+          <%= form.button option_label,
                           type: "submit",
                           name: "diary[visibility]",
                           value: value,

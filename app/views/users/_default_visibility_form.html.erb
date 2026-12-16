@@ -20,12 +20,12 @@
         </p>
 
         <div class="default-visibility-options">
-          <% visibility_options.each do |label, value| %>
+          <% visibility_options.each do |option_label, value| %>
             <label class="default-visibility-option">
               <%= form.radio_button :default_visibility,
                                     value,
                                     required: true %>
-              <span><%= label %></span>
+              <span><%= option_label %></span>
             </label>
           <% end %>
         </div>
