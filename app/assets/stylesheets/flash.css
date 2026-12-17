@@ -1,0 +1,34 @@
+.flash-messages {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    margin: 16px auto 0;
+    padding-inline: 20px;
+}
+
+.flash-message {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    color: #333;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.flash-message + .flash-message {
+    margin-top: 8px;
+}
+
+.flash-message--notice {
+    border-color: #bbdfc5;
+    background-color: #eff8f1;
+    color: #245c35;
+}
+
+.flash-message--alert {
+    border-color: #efc2bd;
+    background-color: #fff1f0;
+    color: #9f251b;
+}
