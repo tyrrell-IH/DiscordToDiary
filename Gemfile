@@ -77,3 +77,5 @@ gem "omniauth-discord", "~> 1.2"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 
 gem "rails-i18n", "~> 8.1"
+
+gem "commonmarker", "~> 3.0"
