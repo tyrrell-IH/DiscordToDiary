@@ -66,7 +66,7 @@ end
 group :test do
   gem "capybara", "~> 3.40"
 
-  gem "selenium-webdriver", "~> 4.54"
+  gem "selenium-webdriver", "~> 4.55"
 end
 
 gem "ruby-vips", "~> 2.3", require: false
