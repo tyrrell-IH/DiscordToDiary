@@ -1,6 +1,9 @@
 module MarkdownHelper
   def render_markdown(text)
-    html = Commonmarker.to_html(text.to_s)
+    html = Commonmarker.to_html(
+      text,
+      options: { render: { hardbreaks: true } }
+    )
 
     sanitize(
       html,

@@ -27,5 +27,11 @@ RSpec.describe MarkdownHelper, type: :helper do
 
       expect(html).not_to include('href="javascript:')
     end
+
+    it "preserves line breaks in the text" do
+      html = helper.render_markdown("朝食を食べた\n散歩に行った")
+
+      expect(html).to match(/朝食を食べた<br\s*\/?>\s*散歩に行った/)
+    end
   end
 end
