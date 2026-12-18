@@ -1,0 +1,95 @@
+.diary-entry-content > * + * {
+    margin-top: 16px;
+}
+
+.diary-entry-content h1,
+.diary-entry-content h2,
+.diary-entry-content h3,
+.diary-entry-content h4,
+.diary-entry-content h5,
+.diary-entry-content h6 {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.diary-entry-content h1 {
+    font-size: 1.5rem;
+}
+
+.diary-entry-content h2 {
+    font-size: 1.25rem;
+}
+
+.diary-entry-content h3 {
+    font-size: 1.125rem;
+}
+
+.diary-entry-content h4,
+.diary-entry-content h5,
+.diary-entry-content h6 {
+    font-size: 1rem;
+}
+
+.diary-entry-content a {
+    color: #0369a1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.diary-entry-content a:hover {
+    color: #075985;
+}
+
+.diary-entry-content ul,
+.diary-entry-content ol {
+    padding-left: 1.5em;
+}
+
+.diary-entry-content ul {
+    list-style-type: disc;
+}
+
+.diary-entry-content ol {
+    list-style-type: decimal;
+}
+
+.diary-entry-content li + li {
+    margin-top: 4px;
+}
+
+.diary-entry-content blockquote {
+    padding-left: 16px;
+    border-left: 4px solid #d1d5db;
+    color: #555;
+}
+
+.diary-entry-content code {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: #f3f4f6;
+    font-family: monospace;
+    font-size: 0.875em;
+}
+
+.diary-entry-content pre {
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 6px;
+    background-color: #f3f4f6;
+    overflow-x: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+    line-height: 1.6;
+}
+
+.diary-entry-content pre code {
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.diary-entry-content hr {
+    margin-block: 24px;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
