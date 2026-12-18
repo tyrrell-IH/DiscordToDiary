@@ -2,7 +2,9 @@
   <% if entry.content.blank? && entry.diary_attachments.empty? %>
     <p class="diary-entry-empty">本文・添付ファイルはありません。</p>
   <% else %>
-    <p class="diary-entry-content"><%= entry.content %></p>
+    <div class="diary-entry-content">
+      <%= render_markdown(entry.content) %>
+    </div>
     <% entry.diary_attachments.each do |attachment| %>
       <% if attachment.file.image? %>
         <%= image_tag attachment.file,
