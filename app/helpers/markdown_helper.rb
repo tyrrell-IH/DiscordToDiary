@@ -2,7 +2,10 @@ module MarkdownHelper
   def render_markdown(text)
     html = Commonmarker.to_html(
       text,
-      options: { render: { hardbreaks: true } }
+      options: {
+        render: { hardbreaks: true },
+        extension: { strikethrough: true }
+      }
     )
 
     sanitize(
@@ -10,7 +13,7 @@ module MarkdownHelper
       tags: %w[
         p br hr
         h1 h2 h3 h4 h5 h6
-        strong em
+        strong em del
         a
         ul ol li
         blockquote

@@ -33,5 +33,11 @@ RSpec.describe MarkdownHelper, type: :helper do
 
       expect(html).to match(/朝食を食べた<br\s*\/?>\s*散歩に行った/)
     end
+
+    it "renders strikethrough text" do
+      html = helper.render_markdown("~~取り消した文章~~")
+
+      expect(html).to include("<del>取り消した文章</del>")
+    end
   end
 end
