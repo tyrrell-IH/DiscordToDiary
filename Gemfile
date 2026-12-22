@@ -79,3 +79,5 @@ gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "rails-i18n", "~> 8.1"
 
 gem "commonmarker", "~> 3.0"
+
+gem "aws-sdk-s3", "~> 1.249", require: nil
