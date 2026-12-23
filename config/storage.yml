@@ -33,3 +33,4 @@ r2:
   bucket: <%= ENV["R2_BUCKET"] %>
   endpoint: <%= ENV["R2_ENDPOINT"] %>
   public: false
+  request_checksum_calculation: "when_required"
