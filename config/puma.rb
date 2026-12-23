@@ -38,6 +38,7 @@ plugin :tmp_restart
 if ENV["SOLID_QUEUE_IN_PUMA"]
   preload_app!
   plugin :solid_queue
+  solid_queue_mode :async
 end
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
