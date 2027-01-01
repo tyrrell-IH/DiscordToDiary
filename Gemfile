@@ -80,4 +80,4 @@ gem "rails-i18n", "~> 8.1"
 
 gem "commonmarker", "~> 3.1"
 
-gem "aws-sdk-s3", "~> 1.249", require: nil
+gem "aws-sdk-s3", "~> 1.250", require: nil
